@@ -1,28 +1,31 @@
 {
-  "name": "astro",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4",
-    "npm": ">=9.6.5"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "prebuild": "node --version && npm --version",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "lint": "oxlint ./src",
-    "format": "prettier --write ./src",
-    "format:check": "prettier --check ./src"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.7.5",
-    "astro": "^7.4.12"
-  },
-  "devDependencies": {
-    "oxlint": "^1.89.0",
-    "prettier": "^3.9.10",
-    "prettier-plugin-astro": "^0.14.1"
-  }
+    "name": "astro",
+    "type": "module",
+    "version": "0.0.1",
+    "engines": {
+        "node": ">=22.23.4",
+        "npm": ">=9.6.5"
+    },
+    "scripts": {
+        "dev": "astro dev",
+        "prebuild": "node --version && npm --version",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro",
+        "lint": "oxlint ./src",
+        "format": "prettier --write ./src",
+        "format:check": "prettier --check ./src"
+    },
+    "dependencies": {
+        "@astrojs/sitemap": "^3.7.5",
+        "astro": "^7.5.3"
+    },
+    "devDependencies": {
+        "oxlint": "^1.89.0",
+        "prettier": "^3.9.10",
+        "prettier-plugin-astro": "^0.14.1"
+    },
+    "overrides": {
+        "css-what": "^8.1.0"
+    }
 }
