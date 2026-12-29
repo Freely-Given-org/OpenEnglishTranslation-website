@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { inlineToHtml, matchVerse, sameNumber } from './esfm.mjs';
+import {
+    includesVerse1,
+    inlineToHtml,
+    matchVerse,
+    sameNumber,
+} from './esfm.mjs';
 import { relativeUrl } from './integration.mjs';
 
 const text = (source, version = 'RV') =>
@@ -60,6 +65,17 @@ test('verses with different Hebrew numbers are recognised', () => {
     assert.equal(sameNumber(lv, [32, 1], 1), false);
     assert.equal(sameNumber(lv, [32, 1], 3), true); // The range 1-3
     assert.equal(sameNumber(lv, [31, 2], 2), false);
+});
+
+test('an LV verse 1 with both the title and verse 1 is recognised', () => {
+    const places = new Map([
+        [1, [[90, 0, 0]]],
+        [2, [[90, 1, 1]]],
+    ]);
+    const lv = { chapter: 90, verse: 1, words: [1, 2] };
+    assert.equal(includesVerse1(lv, [90, 0], places), true);
+    assert.equal(includesVerse1({ ...lv, words: [1] }, [90, 0], places), false);
+    assert.equal(includesVerse1(lv, [90, 1], places), false);
 });
 
 test('links are made relative to the page', () => {

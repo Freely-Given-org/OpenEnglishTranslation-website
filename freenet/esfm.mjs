@@ -362,6 +362,13 @@ export const sameNumber = (lvVerse, [chapter, first], last = first) =>
     lvVerse.verse >= first &&
     lvVerse.verse <= last;
 
+/** Whether an LV verse beside a Psalm title (verse 0) also has the RV's verse 1 */
+export const includesVerse1 = (lvVerse, [chapter, first], wordPlaces) =>
+    first === 0 &&
+    lvVerse.words.some((word) =>
+        wordPlaces.get(word)?.some(([c, v]) => c === chapter && v === 1),
+    );
+
 function buildBook(code, testament, folder) {
     const rv = readRV(
         path.join(folder, `translatedTexts/ReadersVersion/OET-RV_${code}.ESFM`),
@@ -405,7 +412,9 @@ function buildBook(code, testament, folder) {
         const same = sameNumber(
             lvVerse,
             place,
-            rv.lastVerses.get(place.join(':')),
+            includesVerse1(lvVerse, place, rv.wordPlaces)
+                ? 1
+                : rv.lastVerses.get(place.join(':')),
         );
         const label = same
             ? `${lvVerse.verse}`
