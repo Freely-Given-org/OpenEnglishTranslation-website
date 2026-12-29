@@ -24,6 +24,9 @@ const FAMILIAR_NAMES =
 const SKIPPED = new Set(
     'id usfm ide rem h toc1 toc2 toc3 mt1 mt2 mt3 ie'.split(' '),
 );
+/** Headings from other translations, e.g., \zalts1, aren't shown with the text */
+const isSkipped = (marker) =>
+    SKIPPED.has(marker) || /^zalt[a-z]+\d?$/.test(marker);
 const INTRO = new Set('is1 is2 ip im iot io1 io2'.split(' '));
 const HEADINGS = new Set('ms1 mr s1 s2 s3 s4 r sr cl qa sp'.split(' '));
 const PARAGRAPHS = new Set('p m mi nb pi1 q1 q2 q3 li1 li2 d'.split(' '));
@@ -63,7 +66,7 @@ const CHAR_TAGS = {
     sc: ['<span class="sc">', '</span>'],
     sup: ['<sup>', '</sup>'],
     ior: ['<span class="ior">', '</span>'],
-    untr: ['<s title="usually left untranslated">', '</s>'],
+    zuntr: ['<s title="usually left untranslated">', '</s>'],
 };
 const NOTE_PARTS = { ft: '', xt: '', fl: 'b', fqa: 'i', fq: 'i', fk: 'b' };
 const WORD_NUMBERS = /¦(\d+(?:\+\d+)*)/g;
@@ -214,7 +217,7 @@ function readLV(file, book) {
                     '',
                 ),
             });
-        } else if (marker !== 'nb' && !SKIPPED.has(marker))
+        } else if (marker !== 'nb' && !isSkipped(marker))
             throw new Error(
                 `LV ${book} ${chapter}: unknown marker \\${marker}`,
             );
@@ -282,7 +285,7 @@ function readRV(file, book) {
         const where = `RV ${book} ${chapter}:${verse}`;
         const [marker, text] = splitLine(line, where);
         if (marker === 'h') title = text.trim().replace(/'/g, '’');
-        if (SKIPPED.has(marker)) continue;
+        if (isSkipped(marker)) continue;
         if (INTRO.has(marker)) {
             intro.push({
                 marker,

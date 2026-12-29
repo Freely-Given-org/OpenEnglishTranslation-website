@@ -112,7 +112,38 @@ import MainPageContent from '../../components/MainPageContent.astro';
                 <h2>
                     <em>OET</em> extensions
                 </h2>
-                <p></p>
+                <p>
+                    Our custom markers start with <b>\z</b>, because USFM
+                    reserves those names for this kind of use. They’re all
+                    removed from our exported USFM files.
+                </p>
+                <p>
+                    The complete list, with descriptions, is in a file named{
+                        ' '
+                    }
+                    <a
+                        href="https://github.com/Freely-Given-org/OpenEnglishTranslation--OET/blob/main/translatedTexts/ReadersVersion/markers.ext"
+                        ><b>markers.ext</b></a
+                    >, which follows the{' '}
+                    <a href="https://docs.usfm.bible/usfm/3.2/extensions.html"
+                        >USFM 3.2 rules for extensions</a
+                    >. There’s a copy in each folder of our <em>OET-RV</em> and{
+                        ' '
+                    }
+                    <em>OET-LV</em> ESFM files, so software that supports those files
+                    can recognise our markers.
+                </p>
+                <p>
+                    <small>
+                        <b>Changed on 30 December 2026</b>: Two kinds of markers
+                        were renamed so that they start with <b>\z</b>. <a
+                            href="#untranslated"><b>\untr</b></a
+                        > became <b>\zuntr</b>, and headings like <a
+                            href="#alternativeHeadings"><b>\rem /s1</b></a
+                        > became <b>\zalts1</b>. If your software reads our ESFM
+                        files or word tables, it’ll need to be updated.
+                    </small>
+                </p>
                 <h3 id="Add">
                     <em>Add</em> character fields
                 </h3>
@@ -363,10 +394,52 @@ import MainPageContent from '../../components/MainPageContent.astro';
                         Songs/Psalms; only used at the start of a line)
                     </li>
                     <li>
-                        \z1Xhilite (where N is 1..5 or r) to mark highlighted
+                        \zNhilite (where N is 1..5 or r) to mark highlighted
                         words and then closed with an asterisk marker
                     </li>
                 </ul>
+                <h3 id="alternativeHeadings">Alternative section headings</h3>
+                <p>
+                    Readers often remember a passage by the section heading in
+                    another Bible translation. So as well as our own section
+                    headings, the <em>OET-RV</em> files list headings that other translations
+                    use. They aren’t displayed with the Bible text, but they’re included
+                    in our <a href="https://Freely-Given.org/OBD/"
+                        >Open Bible Data</a
+                    > lists of sections to help readers find what they’re looking
+                    for.
+                </p>
+                <p>
+                    The marker is <b>\zalt</b> followed by the normal USFM marker,
+                    i.e., <b>\zalts1</b>, <b>\zalts2</b>, and <b>\zalts3</b> for headings,
+                    <b>\zaltr</b> for section cross-references, and <b>\zaltd</b
+                    > for descriptive titles. Several headings on one line are separated
+                    by semicolons.
+                </p>
+                <p>
+                    For example, from Ruth 1:
+                    <br />
+                    \s1 Ruth accompanies No'omi back to Beyt-Lehem
+                    <br />
+                    <b>\zalts1</b> Naomi and Ruth Return to Bethlehem; Naomi and Ruth
+                    Return; Naomi and Her Moabite Daughters-in-Law
+                </p>
+                <p>
+                    Software that doesn’t use these lines should ignore them,
+                    just like <b>\rem</b> (remark) lines.
+                </p>
+                <h3 id="untranslated">Untranslated words</h3>
+                <p>
+                    Some Hebrew and Greek words usually aren’t translated into
+                    English. The <em>OET-LV</em> still includes them, but marks them
+                    with the <b>\zuntr</b> character field so that they can be displayed
+                    differently (we often show them struck out) or left out. The most
+                    common one is the Hebrew marker for a direct object, which we
+                    show as ‘DOM’, e.g., in Ruth 2:15: ‘Boˊaz =he/it_commanded <b
+                        >\zuntr</b
+                    > DOM<b>\zuntr*</b> servants_of÷his’. (The word numbers have been
+                    left out of this example.)
+                </p>
                 <h3 id="other">Other</h3>
                 <p>
                     Automated software is used to ‘connect’ words in the{' '}

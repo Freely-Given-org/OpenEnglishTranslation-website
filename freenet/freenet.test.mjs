@@ -37,6 +37,13 @@ test('parallelism symbols are shown but the swapped-verse symbol is not', () => 
     assert.equal(text('⇔Each young woman'), 'Each young woman');
 });
 
+test('LV words that usually aren’t translated are struck out', () => {
+    assert.match(
+        text('\\zuntr DOM¦5\\zuntr* the¦6', 'LV'),
+        /^<s [^>]*>DOM<\/s> the$/,
+    );
+});
+
 test('unknown and unclosed markers are errors', () => {
     assert.throws(() => text('a \\zzz b\\zzz*'), /unknown marker/);
     assert.throws(() => text('a \\nd b'), /isn't closed/);
