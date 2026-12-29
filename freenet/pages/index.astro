@@ -1,0 +1,88 @@
+---
+import Base from '../../src/layouts/Base.astro';
+import Header from '../../src/components/Header.astro';
+import Footer from '../../src/components/Footer.astro';
+import { loadBible } from '../esfm.mjs';
+import '../reader.css';
+
+const books = loadBible(import.meta.env.OET_DIR);
+const groups = [
+    ['The Hebrew Scriptures', 'Old Testament', 'OT'],
+    ['The Messianic Update', 'New Testament', 'NT'],
+];
+---
+
+<Base title="Read the Bible - Open English Translation" noindex>
+    <Header />
+    <main class="reader">
+        <h1>Read the Open English Translation</h1>
+        <p>
+            Every page has two versions that are made to be used together. The <a
+                href="/Design/ReadersVersion">Readers’ Version</a
+            > is in clear, modern English. Beside it, the <a
+                href="/Design/LiteralVersion">Literal Version</a
+            > shows what’s in the original Hebrew, Aramaic, and Greek, word for word.
+        </p>
+        <p>
+            New here? Start with <a href="/Bible/JHN/1/">Yohan (John)</a> or <a
+                href="/Bible/MRK/1/">Mark</a
+            >.
+        </p>
+        {
+            groups.map(([title, traditional, testament]) => (
+                <section>
+                    <h2>
+                        {title} <small>({traditional})</small>
+                    </h2>
+                    <div class="books">
+                        {books
+                            .filter((book: any) => book.testament === testament)
+                            .map((book: any) => (
+                                <a href={`/Bible/${book.code}/`}>
+                                    {book.title}
+                                    {book.familiar !== book.title && (
+                                        <small>{book.familiar}</small>
+                                    )}
+                                </a>
+                            ))}
+                    </div>
+                </section>
+            ))
+        }
+        <h2>What the marks mean</h2>
+        <ul class="key">
+            <li>
+                <span class="a plain">Grey words</span> were added to make the English
+                clear.
+            </li>
+            <li>
+                <span class="a reword">Dotted underlining</span> shows where the wording
+                was changed more freely.
+            </li>
+            <li>
+                <span class="a trad">(Purple names)</span> are the traditional English
+                spellings.
+            </li>
+            <li>
+                <span class="wj">Brown text</span> is Yeshua (Jesus) speaking.
+            </li>
+            <li>
+                In the Literal Version, words_joined_like_this come from a
+                single original word, and <s>struck-out words</s> are usually left
+                untranslated.
+            </li>
+            <li>
+                In poetry, <sup class="par">≈</sup> marks a line that repeats the
+                thought before it, <sup class="par">^</sup> one that contrasts with
+                it, and
+                <sup class="par">→</sup> one that continues it.
+            </li>
+        </ul>
+        <p>
+            Point at any other coloured word to see why it’s marked. In some
+            books the Hebrew verse numbers differ from English Bibles. Where
+            they do, the Literal Version shows its own chapter and verse.
+        </p>
+    </main>
+    <Footer />
+</Base>

@@ -1,0 +1,19 @@
+---
+const { title, kind, notes } = Astro.props;
+---
+
+{
+    notes.length > 0 && (
+        <section class="notes">
+            <h2>{title}</h2>
+            <ol>
+                {notes.map((note: any, index: number) => (
+                    <li id={`${kind}${index + 1}`}>
+                        <a href={`#${kind}r${index + 1}`}>{note.reference}</a>{' '}
+                        <Fragment set:html={note.html} />
+                    </li>
+                ))}
+            </ol>
+        </section>
+    )
+}

@@ -1,0 +1,85 @@
+---
+import Base from '../../src/layouts/Base.astro';
+import Header from '../../src/components/Header.astro';
+import Footer from '../../src/components/Footer.astro';
+import ChapterText from './ChapterText.astro';
+import { loadBible } from '../esfm.mjs';
+import '../reader.css';
+
+export function getStaticPaths() {
+    const pages = loadBible(import.meta.env.OET_DIR).flatMap((book: any) =>
+        book.chapters.map((chapter: any) => ({ book, chapter })),
+    );
+    return pages.map(({ book, chapter }: any, index: number) => ({
+        params: { book: book.code, chapter: String(chapter.chapter) },
+        props: {
+            book,
+            chapter,
+            previous: pages[index - 1],
+            next: pages[index + 1],
+        },
+    }));
+}
+
+const { book, chapter, previous, next } = Astro.props;
+const name = (page: any) =>
+    page.book.chapters.length > 1
+        ? `${page.book.title} ${page.chapter.chapter}`
+        : page.book.title;
+const link = (page: any) => `/Bible/${page.book.code}/${page.chapter.chapter}/`;
+const heading = name({ book, chapter });
+---
+
+<Base title={`${heading} - Open English Translation`} noindex>
+    <Header />
+    <main class="reader">
+        <nav class="crumbs" aria-label="Bible">
+            <a href="/Bible/">All books</a>
+            <a href={`/Bible/${book.code}/`}>About {book.title}</a>
+            {
+                book.chapters.length > 1 && (
+                    <details>
+                        <summary>Chapters</summary>
+                        <div class="numbers">
+                            {book.chapters.map(({ chapter: number }: any) => (
+                                <a
+                                    href={`/Bible/${book.code}/${number}/`}
+                                    aria-current={
+                                        number === chapter.chapter
+                                            ? 'page'
+                                            : undefined
+                                    }
+                                >
+                                    {number}
+                                </a>
+                            ))}
+                        </div>
+                    </details>
+                )
+            }
+            <label class="marks">
+                <input type="checkbox" id="plain" /> Hide translators’ marks
+            </label>
+        </nav>
+        <h1>
+            {heading}{' '}
+            {book.familiar !== book.title && <small>({book.familiar})</small>}
+        </h1>
+        <ChapterText chapter={chapter} />
+        <nav class="turn" aria-label="Previous and next chapters">
+            {previous ? <a href={link(previous)}>← {name(previous)}</a> : <i />}
+            {next ? <a href={link(next)}>{name(next)} →</a> : <i />}
+        </nav>
+        <p class="status">
+            <em>Open English Translation</em> (OET), Readers’ Version and Literal
+            Version. This is an unfinished draft: it’s suitable for Bible study, but
+            not yet recommended for memorisation. © 2010–{
+                new Date().getFullYear()
+            } Freely-Given.org, licensed
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+            >.
+        </p>
+    </main>
+    <Footer />
+</Base>

@@ -25,6 +25,27 @@ For future upgrades, check that the chosen Node.js version has a
 and that Node.js and its bundled npm satisfy the minimums in `package.json`.
 Run the checks above with the new versions.
 
+## Freenet edition
+
+`npm run build:freenet` makes a separate copy of this website in `dist-freenet/`
+for [Freenet](https://freenet.org/). It doesn't change the normal build. All of its
+code is in `freenet/`:
+
+- `esfm.mjs` turns the OET source texts into side-by-side pages, with the
+  _Readers’ Version_ beside the _Literal Version_. It reads them from the sibling
+  `OpenEnglishTranslation--OET/` folder, or from `OET_DIR` if that's set. It stops
+  with an error if it meets a marker that it doesn't know.
+- `pages/` has the Bible reader, which works without JavaScript or browser storage.
+- `integration.mjs` makes every link relative, bundles the fonts, shrinks images,
+  and leaves out analytics and the Paratext backups (it links to them instead).
+
+Check it with `npm run test:freenet`, and look for `Broken link` warnings in the
+build output. Visitors download the whole site before they see anything, so keep
+the compressed size small (it's about 4 MB).
+
+Publishing needs Freenet's `fdev` tool and the website's signing key. **Never
+commit the signing key. If it's lost, the site can never be updated again.**
+
 ## PDF downloads
 
 The PDFs are hosted under `https://Freely-Given.org/OBD/OET/Downloads/`.
