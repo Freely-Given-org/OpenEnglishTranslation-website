@@ -1,0 +1,57 @@
+---
+import Base from '../../src/layouts/Base.astro';
+import Header from '../../src/components/Header.astro';
+import Footer from '../../src/components/Footer.astro';
+import { loadBible } from '../esfm.mjs';
+import Notes from './Notes.astro';
+import '../reader.css';
+
+export function getStaticPaths() {
+    return loadBible(import.meta.env.OET_DIR).map((book: any) => ({
+        params: { book: book.code },
+        props: { book },
+    }));
+}
+
+const { book } = Astro.props;
+---
+
+<Base title={`${book.title} - Open English Translation`} noindex>
+    <Header />
+    <main class="reader">
+        <nav class="crumbs" aria-label="Bible">
+            <a href="/Bible/">All books</a>
+        </nav>
+        <h1>
+            {book.title}{' '}
+            {book.familiar !== book.title && <small>({book.familiar})</small>}
+        </h1>
+        <div class="numbers">
+            {
+                book.chapters.map(({ chapter }: any) => (
+                    <a href={`/Bible/${book.code}/${chapter}/`}>
+                        {book.chapters.length > 1 ? chapter : 'Read'}
+                    </a>
+                ))
+            }
+        </div>
+        <div class="intro">
+            {
+                book.intro.map(({ marker, html }: any) =>
+                    marker.startsWith('is') || marker === 'iot' ? (
+                        <h2 class={marker} set:html={html} />
+                    ) : (
+                        <p class={marker} set:html={html} />
+                    ),
+                )
+            }
+            <Notes title="Footnotes" kind="fn" notes={book.introNotes.fn} />
+            <Notes
+                title="Cross-references"
+                kind="xr"
+                notes={book.introNotes.xr}
+            />
+        </div>
+    </main>
+    <Footer />
+</Base>

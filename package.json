@@ -10,6 +10,8 @@
         "dev": "astro dev",
         "prebuild": "node --version && npm --version",
         "build": "astro build",
+        "build:freenet": "astro build --config freenet/astro.config.mjs",
+        "test:freenet": "node --test freenet/freenet.test.mjs",
         "preview": "astro preview",
         "astro": "astro",
         "lint": "oxlint ./src",

@@ -1,0 +1,73 @@
+---
+// One chapter: each row has a passage of the RV beside the same verses in the LV
+import Notes from './Notes.astro';
+
+const { chapter } = Astro.props;
+const isParagraph = (marker: string) =>
+    /^(p|m|mi|nb|pi1|q\d|li\d|d)$/.test(marker);
+---
+
+<div class="columns">
+    <div class="row labels" aria-hidden="true">
+        <div>Readers’ Version</div>
+        <div>Literal Version</div>
+    </div>
+    {
+        chapter.rows.map((row: any) => (
+            <>
+                {row.headings.map((heading: any) =>
+                    /^s[1-4]$|^ms1$/.test(heading.marker) ? (
+                        <h2
+                            class={`head ${heading.marker}`}
+                            set:html={heading.html}
+                        />
+                    ) : (
+                        <p
+                            class={`head ${heading.marker}`}
+                            set:html={heading.html}
+                        />
+                    ),
+                )}
+                <div class="row">
+                    <div class="rv">
+                        {row.blocks.map((block: any) => (
+                            <p
+                                class:list={[
+                                    isParagraph(block.marker) ? '' : 'head',
+                                    block.marker,
+                                    block.colour,
+                                    block.gap && 'gap',
+                                ]}
+                                set:html={block.html}
+                            />
+                        ))}
+                    </div>
+                    <div class="lv">
+                        {row.lv.map((verse: any) => (
+                            <p>
+                                <b
+                                    class={verse.same ? 'v' : 'v heb'}
+                                    title={
+                                        verse.same
+                                            ? undefined
+                                            : 'Hebrew verse numbering'
+                                    }
+                                >
+                                    {verse.label}
+                                </b>
+                                <Fragment set:html={verse.html} />
+                            </p>
+                        ))}
+                    </div>
+                </div>
+            </>
+        ))
+    }
+</div>
+<Notes title="Footnotes" kind="fn" notes={chapter.notes.fn} />
+<Notes title="Cross-references" kind="xr" notes={chapter.notes.xr} />
+<Notes
+    title="Literal Version footnotes"
+    kind="lfn"
+    notes={chapter.lvNotes.fn}
+/>

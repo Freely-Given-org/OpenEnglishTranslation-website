@@ -1,5 +1,6 @@
 # build output
 dist/
+dist-freenet/
 # generated types
 .astro/
 

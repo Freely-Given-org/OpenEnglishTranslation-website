@@ -1,0 +1,317 @@
+/* Styles for the Freenet Bible reader */
+.reader {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 3rem;
+    line-height: 1.6;
+}
+.reader h1 {
+    margin: 1rem 0;
+    font-weight: 600;
+}
+.reader h2 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: baseline;
+}
+.crumbs details[open] {
+    order: 9;
+    flex-basis: 100%;
+}
+.marks {
+    margin-left: auto;
+    cursor: pointer;
+}
+.numbers,
+.books {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.75rem 0;
+    grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+}
+.books {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+.numbers a,
+.books a {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #c9d3d6;
+    border-radius: 4px;
+    text-decoration: none;
+}
+h1 small,
+.books small {
+    color: #56666c;
+    font-weight: 400;
+}
+h1 small {
+    font-size: 0.6em;
+}
+.books small {
+    display: block;
+    line-height: 1.3;
+}
+.numbers a {
+    text-align: center;
+}
+.numbers a:hover,
+.books a:hover,
+.numbers a[aria-current] {
+    border-color: var(--accent-orange);
+    background: var(--accent-orange-light);
+}
+.intro {
+    max-width: 46rem;
+    font-family: 'OET Serif', serif;
+}
+.intro .io1 {
+    margin: 0.3rem 0 0.3rem 1rem;
+}
+.intro .io2 {
+    margin: 0.3rem 0 0.3rem 2rem;
+}
+
+.columns {
+    color: #1b2529;
+    font-family: 'OET Serif', serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+}
+.columns .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.5rem;
+}
+.columns .labels {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid var(--accent-orange);
+    background: #fff;
+    color: var(--medium-blue);
+    font-family: 'Hind', sans-serif;
+    font-weight: 600;
+}
+.columns p {
+    margin: 0.35rem 0;
+}
+.columns .rv,
+.columns .lv {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.columns .lv {
+    color: #3c4a4f;
+    font-size: 0.94em;
+}
+.columns .head {
+    margin: 1.4rem 0 0.4rem;
+    color: var(--medium-blue);
+    font-family: 'Hind', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.columns .ms1 {
+    font-size: 1.35rem;
+}
+.columns .s2,
+.columns .s3,
+.columns .s4 {
+    font-size: 1rem;
+}
+.columns .r,
+.columns .mr,
+.columns .sr,
+.columns .cl,
+.columns .qa {
+    margin-top: 0;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+.columns .d {
+    font-style: italic;
+}
+.columns .q1,
+.columns .li1,
+.columns .pi1 {
+    margin: 0.1rem 0 0.1rem 1rem;
+}
+.columns .q2,
+.columns .li2 {
+    margin: 0.1rem 0 0.1rem 2.25rem;
+}
+.columns .q3 {
+    margin: 0.1rem 0 0.1rem 3.5rem;
+}
+.columns .gap {
+    margin-bottom: 1rem;
+}
+.columns .v {
+    margin-right: 0.3em;
+    color: #8a5a12;
+    font-family: 'Hind', sans-serif;
+    font-size: 0.75em;
+    font-weight: 600;
+    scroll-margin-top: 3.5rem;
+}
+.columns .heb {
+    border-bottom: 1px dotted currentColor;
+}
+.reader .fn,
+.reader .lfn,
+.reader .xr {
+    padding: 0 0.15em;
+    font-family: 'Hind', sans-serif;
+    font-size: 0.7em;
+    line-height: 0;
+    text-decoration: none;
+    vertical-align: super;
+    scroll-margin-top: 4rem;
+}
+
+/* Translators' marks, with the same colours as the Open Bible Data site */
+.par {
+    margin-right: 0.25em;
+    color: #2e7d32;
+    line-height: 0;
+}
+.plain {
+    color: #606060;
+}
+.article {
+    color: #a04c4c;
+}
+.copula {
+    color: #3f6d65;
+}
+.object {
+    color: brown;
+}
+.extra {
+    color: #1b6b1b;
+}
+.elided {
+    color: #84610a;
+}
+.owner {
+    color: darkorchid;
+}
+.pronoun {
+    color: darkgreen;
+}
+.referent {
+    color: darkblue;
+}
+.number,
+.measure {
+    color: #007373;
+}
+.person {
+    color: #6d6320;
+}
+.negated {
+    color: darkred;
+}
+.trad {
+    color: purple;
+}
+.reword {
+    text-decoration: underline dotted #6b6b6b;
+    text-underline-offset: 0.2em;
+}
+.unsure {
+    text-decoration: underline dotted #d07a00;
+    text-underline-offset: 0.2em;
+}
+.wj {
+    color: saddlebrown;
+}
+.nd {
+    text-decoration: underline #9aa3a6;
+    text-underline-offset: 0.15em;
+}
+.sc {
+    font-variant: small-caps;
+}
+.reader s {
+    color: #6b6b6b;
+    font-size: 0.85em;
+}
+.zr {
+    background: #f0e4f0;
+}
+.z1 {
+    background: #fffbdc;
+}
+.z2 {
+    background: #e2f3f6;
+}
+.z3 {
+    background: #e2f8e2;
+}
+.z4 {
+    background: #ffe8dd;
+}
+.z5 {
+    background: #faefd9;
+}
+.hi {
+    background: rgb(221 168 84 / 35%);
+}
+.reader:has(#plain:checked) .rv :is(.a, .wj, .nd, .hi),
+.reader:has(#plain:checked) .lv :is(.a, .nd) {
+    background: none;
+    color: inherit;
+    text-decoration: none;
+}
+.reader:has(#plain:checked) :is(.zr, .z1, .z2, .z3, .z4, .z5) {
+    background: none;
+}
+.reader:has(#plain:checked) .columns .par {
+    display: none;
+}
+
+.key li {
+    margin: 0.35rem 0;
+}
+.notes {
+    max-width: 60rem;
+    font-size: 0.95rem;
+}
+.notes li {
+    margin: 0.25rem 0;
+    scroll-margin-top: 1rem;
+}
+.turn {
+    display: flex;
+    justify-content: space-between;
+    margin: 2rem 0;
+    font-weight: 600;
+}
+.status {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+    .columns .row {
+        grid-template-columns: 1fr;
+    }
+    .columns .labels {
+        display: none;
+    }
+    .columns .lv {
+        margin: 0.25rem 0 1rem;
+        padding-left: 0.75rem;
+        border-left: 3px solid var(--accent-orange);
+    }
+}
